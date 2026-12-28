@@ -2,7 +2,11 @@
 paper/build/
 dist/
 
-# Local agent control-plane & upstream dogfood logs
+# Local primary PDFs & extractive sidecars (keep copyright/working packets untracked)
+sources/raw/
+sources/sidecars/
+
+# Local agent control-plane, Deep Research drops & upstream field report
 .agents/
 
 # OS / Editor noise
