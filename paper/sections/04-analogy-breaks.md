@@ -1,0 +1,5 @@
+## 4. Where the Physical Analogy Breaks
+
+*(Smoke-test stub: expand 5 substrate divergences during v0.9 drafting.)*
+
+Physical plant architecture provides an operational scaffold rather than a literal isomorphism. Five properties of digital code alter shop-floor control assumptions: near-zero raw-material cost hides structural scrap in compiling repositories; LLM critics behave as sycophantic gauges unless builder reasoning traces and write permissions are stripped [@dean2026rsdd]; source code acts simultaneously as blueprint and production tooling under mid-run mutation [@dean2026aadr]; parallel Git worktrees fork work-in-progress with minimal physical floor-space friction; and external software dependencies exhibit **post-receipt subassembly drift** :index{term="Subassemblies!post-receipt drift" main} across live network or lockfile updates after initial intake checks pass. Accounting for those substrate shifts isolates where current single-repo hygiene holds up and where open industry seams remain.

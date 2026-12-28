@@ -1,0 +1,10 @@
+# Postext ephemeral assembly & compiled artifacts
+paper/build/
+dist/
+
+# Local agent control-plane & upstream dogfood logs
+.agents/
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
