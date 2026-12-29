@@ -1,3 +1,7 @@
+# TOKENME SKIM SIDECAR
+# PAYLOAD_FILE: sources/literature/Agent_Hardened_ADR_v1_0_1_Standard.md
+# PAYLOAD_HASH: a15b03f830b218e7737bf40748f7b8b4e9f9e59f72fc89a757f0fefda786830b
+
 TARGET: Agent_Hardened_ADR_v1_0_1_Standard.md
 VISIBILITY: PUBLIC
 BIBKEY: dean2026aadr

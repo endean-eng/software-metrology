@@ -1,3 +1,7 @@
+# TOKENME SKIM SIDECAR
+# PAYLOAD_FILE: sources/literature/he2025pinning.pdf
+# PAYLOAD_HASH: a4ebae0f7d4c30853bb75389fcf54f844e134b0c477be6f00146374794aa1eb1
+
 TARGET: he2025pinning.pdf
 VISIBILITY: PUBLIC
 BIBKEY: he2025pinning

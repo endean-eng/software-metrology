@@ -1,3 +1,7 @@
+# TOKENME SKIM SIDECAR
+# PAYLOAD_FILE: sources/literature/aleithan2024swebenchplus.pdf
+# PAYLOAD_HASH: 5b845ad1617b5abb71f5ab2c11831ea0dde7a6a25f43e618056327c3e782ea2c
+
 TARGET: aleithan2024swebenchplus.pdf
 VISIBILITY: PUBLIC
 BIBKEY: aleithan2024swebenchplus

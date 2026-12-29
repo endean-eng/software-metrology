@@ -1,3 +1,7 @@
+# TOKENME SKIM SIDECAR
+# PAYLOAD_FILE: sources/literature/huang2024selfcorrect.pdf
+# PAYLOAD_HASH: 15e1731e255ec6b217792a1e077926807da77e8e46b69e6c57dda30d67794761
+
 TARGET: huang2024selfcorrect.pdf
 VISIBILITY: PUBLIC
 BIBKEY: huang2024selfcorrect

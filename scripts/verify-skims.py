@@ -8,6 +8,9 @@ PRIV_DIR = REPO_ROOT / "sources" / "private"
 EXTRACTED_DIR = REPO_ROOT / ".agents" / "extracted"
 
 REQUIRED_HEADERS = [
+    "# TOKENME SKIM SIDECAR",
+    "# PAYLOAD_FILE:",
+    "# PAYLOAD_HASH:",
     "TARGET:",
     "VISIBILITY:",
     "BIBKEY:",
@@ -49,7 +52,9 @@ def main():
         if "HYDRATION_STATUS: STUB_" in raw:
             stubs += 1
             if not only_verified:
-                print(f"  [STUB] {spath.relative_to(REPO_ROOT)}")
+                has_hash = bool(re.search(r"^#\s*PAYLOAD_HASH:\s*(?!PENDING)\S+", raw, re.M))
+                tag = "HASH_OK" if has_hash else "NO_HASH"
+                print(f"  [STUB:{tag}] {spath.relative_to(REPO_ROOT)}")
             continue
 
         checked += 1
@@ -57,14 +62,16 @@ def main():
         for req in REQUIRED_HEADERS:
             if req not in raw:
                 errs.append(f"Missing header '{req}'")
+        if re.search(r"^#\s*PAYLOAD_HASH:\s*PENDING", raw, re.M):
+            errs.append("# PAYLOAD_HASH is still PENDING")
         if "AUTO_HEADER_PREVIEW:" in raw or "EXTRACTED_SOURCE:" in raw:
             errs.append("Leftover stub fields (EXTRACTED_SOURCE / AUTO_HEADER_PREVIEW) not removed")
         if scope == "PUBLIC" and re.search(r"sources[/\\]private|\.agents[/\\]|flame-weeding|Bobo|Wiz3rd", raw, re.I):
             errs.append("Public sidecar contains private/unsanitized terms or .agents/ paths")
 
         line_count = len(raw.splitlines())
-        if line_count > 85:
-            errs.append(f"Exceeds 85-line density budget ({line_count} lines)")
+        if line_count > 90:
+            errs.append(f"Exceeds 90-line density budget ({line_count} lines)")
 
         target_name = spath.name[: -len(".skim.txt")]
         safe_slug = re.sub(r"[^A-Za-z0-9._-]+", "_", target_name)
@@ -105,7 +112,7 @@ def main():
         else:
             print(f"  [PASS] {spath.relative_to(REPO_ROOT)} ({line_count} lines, grounded)")
 
-    print(f"\nSummary: {checked} hydrated sidecars verified ({failures} failed), {stubs} stubs remaining.")
+    print(f"\nSummary: {checked} hydrated sidecars verified ({failures} failed), {stubs} stubs awaiting content hydration.")
     sys.exit(1 if failures > 0 else 0)
 
 

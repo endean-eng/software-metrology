@@ -1,3 +1,7 @@
+# TOKENME SKIM SIDECAR
+# PAYLOAD_FILE: sources/literature/petrovic2021practical.pdf
+# PAYLOAD_HASH: fa0423deb041326ecf84694d156f6e08d81b213c4e270d26027b9247dde0d08d
+
 TARGET: petrovic2021practical.pdf
 VISIBILITY: PUBLIC
 BIBKEY: petrovic2021practical

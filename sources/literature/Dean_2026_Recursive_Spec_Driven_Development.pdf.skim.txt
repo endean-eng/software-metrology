@@ -1,3 +1,7 @@
+# TOKENME SKIM SIDECAR
+# PAYLOAD_FILE: sources/literature/Dean_2026_Recursive_Spec_Driven_Development.pdf
+# PAYLOAD_HASH: d16b1de5327b0357ae5062d433c13be037a0a70f41ae24526472c090b449ebb6
+
 TARGET: Dean_2026_Recursive_Spec_Driven_Development.pdf
 VISIBILITY: PUBLIC
 BIBKEY: dean2026rsdd

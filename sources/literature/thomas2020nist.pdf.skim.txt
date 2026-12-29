@@ -1,3 +1,7 @@
+# TOKENME SKIM SIDECAR
+# PAYLOAD_FILE: sources/literature/thomas2020nist.pdf
+# PAYLOAD_HASH: ee586bc934709eb4da6e92b375b7b2fab18f1682a05f6eef142936fec0f0340f
+
 TARGET: thomas2020nist.pdf
 VISIBILITY: PUBLIC
 BIBKEY: thomas2020nist

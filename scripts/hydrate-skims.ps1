@@ -27,7 +27,7 @@ $staticContract = @(
     'HARD INVARIANTS (MUST HOLD):',
     '1. Read ONLY the specified extracted text file (and its `.toc.txt` index first if one is listed for >20-page PDFs) plus the target `.skim.txt` stub. Do NOT scan or read other papers in the repository.',
     '2. Mutate ONLY the single target `.skim.txt` file. Keep total length strictly between 35 and 75 lines (<= 700 tokens) using pure ASCII punctuation (straight quotes, regular hyphens, zero em-dashes).',
-    '3. Set `HYDRATION_STATUS: VERIFIED` and DELETE the temporary `EXTRACTED_SOURCE:`, `TOC_INDEX:`, and `AUTO_HEADER_PREVIEW:` stub lines from the finished `.skim.txt` (especially important on `VISIBILITY: PUBLIC` sidecars committed to GitHub so zero `.agents/` paths appear).',
+    '3. PRESERVE Lines 1-3 (`# TOKENME SKIM SIDECAR`, `# PAYLOAD_FILE: ...`, `# PAYLOAD_HASH: ...`) character-for-character at the top of the file! Set `HYDRATION_STATUS: VERIFIED` and DELETE the temporary `EXTRACTED_SOURCE:`, `TOC_INDEX:`, and `AUTO_HEADER_PREVIEW:` stub lines from the finished `.skim.txt` (especially important on `VISIBILITY: PUBLIC` sidecars committed to GitHub so zero `.agents/` paths appear).',
     '4. Populate all five sections concisely and factually:',
     '   - `ONE_LINE_BLURB:` Single bullet <= 160 characters summarizing what the source establishes and its cohort/standard scope.',
     '   - `SECTION_AND_PAGE_MAP:` 4-10 bullets mapping `[PAGE X-Y]` (for PDFs), `[PARA X-Y]` (for DOCX), or `[LX-LY]` (for MD) to major sections, key tables, or normative clauses.',

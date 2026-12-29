@@ -1,3 +1,7 @@
+# TOKENME SKIM SIDECAR
+# PAYLOAD_FILE: sources/literature/becker2025measuring.pdf
+# PAYLOAD_HASH: e34c776c8fd1bf644a549f082f9b4e01190e5c22c9da2226fae6d1b5fb62d7ac
+
 TARGET: becker2025measuring.pdf
 VISIBILITY: PUBLIC
 BIBKEY: becker2025measuring

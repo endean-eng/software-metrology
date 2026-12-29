@@ -1,0 +1,39 @@
+# TOKENME_VERSION: 3.0
+# STATE_ROOT: 53039c6c
+# ADR_COUNT: 0
+
+# === [PURPOSE] ===
+SYSTEM: Position paper and build pipeline on metrology controls for stochastic software factories.
+BOUNDARY: Markdown shards, BibTeX/claim ledgers, Postext config, and skim/why sidecar scripts.
+RUNTIME: PowerShell 5.1+, Python >= 3.9 (stdlib), Postext >= 1.149.1 [#sig:3c6b4a]
+
+# === [TOPOLOGY] ===
+scripts/build.ps1::Get-ProseParagraphs -> paper/sections/02-plant-taxonomy.md::* : Stages /etch prose anchors [#sig:5dd3bb]
+scripts/build.ps1::* -> paper/preset.json::layout : Supplies Postext layout config to build CLI [#sig:122ab0]
+scripts/build.ps1::* -> sources/references.bib::* : Appends BibTeX block to assembled manuscript [#sig:12cd5a]
+scripts/extract-sources.py::main -> scripts/hydrate-skims.ps1::* : Produces extracted text and skim stubs [#sig:15f0ca]
+scripts/verify-skims.py::main -> sources/claim-map.md::* : Validates verbatim quotes in skim sidecars [#sig:c57ed0]
+
+# === [FILES] ===
+| Path & Span | Archetype & Budget | Hash (`content:struct`) | Deterministic AST / Structural Signature | Declarative Role & Invariants |
+| :--- | :--- | :--- | :--- | :--- |
+| `.gitignore` `[L1-L20]` | `GOVERNANCE` (<=78 B) | `b39d2cb6:ef12a8` | `ignore_rules=11` | Excludes build/dist outputs, private overlays, .agents/, and raw L4 PDFs. |
+| `AGENTS.md` `[L1-L12]` | `GOVERNANCE` (<=78 B) | `48f95e66:87a837` | `secs=AGENTS.md — Agentic Governan, Epistemic State & Declarativ` | TOKENME v3.0 epistemic routing, ADR blast-radius, and why-sidecar rules. |
+| `README.md` `[L1-L30]` | `SPEC_DOC` (<=88 B) | `f9c52265:7bc3db` | `secs=Stochastic Inputs, Machine S, Repository Layout, Building Locally` | Position paper overview, repo layout, and local Postext build instructions. |
+| `paper/etch-contract.md` `[L1-L25]` | `SPEC_DOC` (<=88 B) | `9ee67eea:b14ccb` | `secs=/etch --mode polish Manuscri, 1. Postext AST Token Preserv, 2. Canonical Analytical Inde, 3. Surface Hygiene & Sanitiz` | Polish contract: Postext AST preservation, index taxonomy, and hygiene rules. |
+| `paper/preset.json` `[L1-L31]` | `BUILD_CONFIG` (<=53 B) | `574a940a:b59db9` | `json_keys=[$schema, page, layout, citations, diagrams]` | Postext US Letter single-column & IEEE config. [+why] |
+| `paper/sections/00-frontmatter.md` `[L1-L9]` | `SPEC_DOC` (<=88 B) | `a5385544:5b8a21` | `doc_text` | YAML title block, author byline, and 4-loop thesis abstract. |
+| `paper/sections/01-conveyor-trap.md` `[L1-L7]` | `SPEC_DOC` (<=88 B) | `40f7155b:fe034a` | `secs=1. Stochastic Variance and t` | Sec 1: Stochastic LLM variance and dispatch-only conveyor-belt trap. |
+| `paper/sections/02-plant-taxonomy.md` `[L1-L39]` | `SPEC_DOC` (<=88 B) | `fff3288d:e653d6` | `secs=2. Full-Plant Control Archit` | Sec 2: Mermaid schematic and 12-division table across 4 control loops. |
+| `paper/sections/03-counterbalances.md` `[L1-L15]` | `SPEC_DOC` (<=88 B) | `81aaeb37:f9ba01` | `secs=3. High-Leverage Missing Cou, 3.1 Inline QA Metrology: Col, 3.2 Supplier Quality (SQE) &, 3.3 Material Review Board (M` | Sec 3: Cold QA/Red Rabbits, SQE quarantine, MRB, Tool Crib, and 8D CAPA. |
+| `paper/sections/04-analogy-breaks.md` `[L1-L5]` | `SPEC_DOC` (<=88 B) | `8c3977ff:a84bdb` | `secs=4. Where the Physical Analog` | Sec 4: Five digital divergences breaking physical shop-floor physics. |
+| `paper/sections/05-open-seams.md` `[L1-L5]` | `SPEC_DOC` (<=88 B) | `02b81dff:eaf0d9` | `secs=5. Corroborated Hygiene and` | Sec 5: Corroborated single-line hygiene and 3 open multi-agent seams. |
+| `paper/sections/99-backmatter.md` `[L1-L5]` | `SPEC_DOC` (<=88 B) | `b63d0162:855ea6` | `secs=Index` | Postext bibliography and analytical index directives. |
+| `paper/spine-map.md` `[L1-L10]` | `SPEC_DOC` (<=88 B) | `07f956bc:19762f` | `secs=Manuscript Spine & Term-Owne` | Shard-level term ownership and exit-transition map (shards 00-05). |
+| `scripts/build.ps1` `[L1-L137]` | `DOMAIN_CODE` (<=158 B) | `850e60b0:76138b` | `syms=[Get-ProseParagraphs]` | Assembles UTF-8 shards + references.bib, stages /etch bundles, audits seams, and runs postext diagram/check/pdf. |
+| `scripts/extract-sources.py` `[L1-L189]` | `ORCHESTRATOR` (<=243 B) | `794f1784:d71d46` | `defs=parse_bib_metadata/1:21-32, detect_pdf_backend/0:35-42, extract_pdf/3:45-59, build_pdf_toc/1:62-73, extract_docx/1:76-89, extract_markdown/1:92-94, resolve_bibkey/2:97-101, main/0:104-185` | Extracts PDF/DOCX/MD sources into .agents/extracted/ with page/para/line markers and TOCs; generates STUB .skim.txt sidecars while preserving VERIFIED ones. |
+| `scripts/hydrate-skims.ps1` `[L1-L131]` | `DOMAIN_CODE` (<=155 B) | `87dbe4dc:bd84b6` | `keys=[Filter, Limit, Pilot, StageBatches, Force]` | Hydrates STUB .skim.txt sidecars via isolated agy workers or stages 3-file batches, then runs verify-skims.py. |
+| `scripts/seal-sidecar-headers.py` `[L1-L125]` | `ORCHESTRATOR` (<=193 B) | `1b363112:0d2b8a` | `defs=detect_hash_spec/0:12-38, detect_payload_file_style/0:41-49, sha256_file/1:52-57, main/0:60-121` | Fixes preset.json.why.txt anchors and stamps SHA-256 # PAYLOAD_HASH and # PAYLOAD_FILE headers across public and private .skim.txt sidecars. |
+| `scripts/verify-skims.py` `[L1-L120]` | `ORCHESTRATOR` (<=193 B) | `6f12a3fa:96a3dc` | `defs=norm/1:26-28, load_units/1:31-35, main/0:38-116` | Verifies VERIFIED .skim.txt headers, line budgets (<=90), public sanitization, and verbatim [PAGE/PARA/L] quotes against extracted text. |
+| `sources/claim-map.md` `[L1-L67]` | `SPEC_DOC` (<=88 B) | `d79b76de:94a8a2` | `secs=Sanitized Claim & Validity L, Shard 01-conveyor-trap.md (H, Shard 02-plant-taxonomy.md (, Shard 03-counterbalances.md , Shard 04-analogy-breaks.md (...` | Shard-mapped claim and validity ledger across 27 canonical sources. |
+| `sources/references.bib` `[L1-L231]` | `DOMAIN_CODE` (<=200 B) | `ea1b4515:28c724` | `keys=[dean2026rsdd, dean2026tokenme, dean2026aadr, iatf2016qms]` | Pruned BibTeX library (26 entries) backing Postext IEEE citations and extract-sources.py metadata. |

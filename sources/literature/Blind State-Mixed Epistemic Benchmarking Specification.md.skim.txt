@@ -1,3 +1,7 @@
+# TOKENME SKIM SIDECAR
+# PAYLOAD_FILE: sources/literature/Blind State-Mixed Epistemic Benchmarking Specification.md
+# PAYLOAD_HASH: 1047e457099c9e11e8553d761712c158469136adb027b11a3bbb8f7535aefccd
+
 TARGET: Blind State-Mixed Epistemic Benchmarking Specification.md
 VISIBILITY: PUBLIC
 BIBKEY: unmapped_reference

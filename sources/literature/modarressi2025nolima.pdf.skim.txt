@@ -1,3 +1,7 @@
+# TOKENME SKIM SIDECAR
+# PAYLOAD_FILE: sources/literature/modarressi2025nolima.pdf
+# PAYLOAD_HASH: cf9596439b5c078883bbbbb50bae7c9a9f31f9850a3d77cdd81d38cdc3d9d7a7
+
 TARGET: modarressi2025nolima.pdf
 VISIBILITY: PUBLIC
 BIBKEY: modarressi2025nolima

@@ -1,3 +1,7 @@
+# TOKENME SKIM SIDECAR
+# PAYLOAD_FILE: sources/literature/kirichenko2025abstentionbench.pdf
+# PAYLOAD_HASH: 3054802cedb0b35239b8a0ed95be1cfa338ad80770c6b63d407eed9658cc157b
+
 TARGET: kirichenko2025abstentionbench.pdf
 VISIBILITY: PUBLIC
 BIBKEY: kirichenko2025abstentionbench

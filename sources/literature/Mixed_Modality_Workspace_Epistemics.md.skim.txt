@@ -1,3 +1,7 @@
+# TOKENME SKIM SIDECAR
+# PAYLOAD_FILE: sources/literature/Mixed_Modality_Workspace_Epistemics.md
+# PAYLOAD_HASH: 4c3f1139b3feedd8b6c51643f5885dff8c572d7797cb3cb4dd0d1770fa58ed37
+
 TARGET: Mixed_Modality_Workspace_Epistemics.md
 VISIBILITY: PUBLIC
 BIBKEY: unmapped_reference
