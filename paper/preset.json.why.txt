@@ -1,9 +1,11 @@
 # TOKENME WHY SIDECAR | TARGET: paper/preset.json
 # HUMAN_LOCKED: true
-# PURPOSE: Preserves schema-validated Postext 1.149.1 layout overrides layered atop --preset whitepaper.
+# PURPOSE: Preserves schema-validated Postext 1.149.1 layout and running-footer overrides layered atop --preset whitepaper.
 
 | Anchor | Class | Constraint & Causal Rationale | Authority / Clear_Condition |
 | :--- | :--- | :--- | :--- |
 | `page` `[#sig:fd0594]` | `INVARIANT` | Keep structured dimension objects (`{"value": 2.0, "unit": "cm"}`), never CSS strings (`"20mm"`). Postext 1.149.1 passes string lengths through `check` with 0 errors, producing NaN page-height math (28-page inflation) and crashing `pdf-lib` (`options.y = NaN`). | Postext 1.149.1 / HUMAN_LOCKED |
 | `layout` `[#sig:179b9e]` | `INVARIANT` | Keep explicit `"single"` override on US Letter (`21.59 x 27.94 cm`, `175.9 mm` text block). `--preset whitepaper` defaults to a `17x24 cm` 2-column (`"double"`) grid (`66.2 mm` columns), crushing the 4-column 12-division taxonomy table across 4 pages. | Postext 1.149.1 / HUMAN_LOCKED |
 | `diagrams` `[#sig:a79630]` | `INVARIANT` | Keep structured dimension objects (`size = 0.9em`, `labelSize = 0.95em` floor), never CSS strings (`"0.95em"`). Default whitepaper edge labels evaluate to `5.98 pt` at `scale = 1.0`, tripping `diagrams.print.minTextSize` (`< 6.00 pt`) `textTooSmall` warnings, while CSS strings crash `pdf-lib`. | Postext 1.149.1 / HUMAN_LOCKED |
+| `variables` `[#sig:bd75f0]` | `INVARIANT` | Keep `{var.footerLogo}` and `{var.footerNote}` placeholder indirection rather than literal prose inside `footer.elements[].content`; multi-word literals in design text trip `checks.contentInConfig` (`maxWords = 2`), while `footerLogo: ""` toggles the brand mark off without mutating `footer` geometry. | Postext 1.149.1 / HUMAN_LOCKED |
+| `footer` `[#sig:4c96f1]` | `INVARIANT` | Keep 3-element `"pages": "body"` running footer (`#did-logo` at `3.8 mm` height and `0.65` opacity, right-aligned preset `{pageNumber}` folio preventing center collision, and `#footer-notes` anchored `right-of` `#did-logo` bounded `to` the folio's `left` edge) using structured dimension and color objects. | Postext 1.149.1 / HUMAN_LOCKED |

@@ -123,15 +123,15 @@ Write-Host "[0/3] Assembled UTF-8 No-BOM manuscript -> $assembled"
 if ($AssembleOnly) { exit 0 }
 
 Write-Host "[1/3] Pre-flighting Mermaid diagram (#fig-plant-loops) under --preset whitepaper..."
-& postext diagram $assembled --id fig-plant-loops --width page --preset whitepaper --config $preset -o $figOut --json
+& postext diagram $assembled --id fig-plant-loops --width page --preset whitepaper --config $preset --resources (Join-Path $repoRoot 'paper\assets') -o $figOut --json
 if ($LASTEXITCODE -ne 0) { throw "postext diagram failed with exit code $LASTEXITCODE" }
 
 Write-Host "[2/3] Running Postext citation, cross-ref, index & layout check..."
-& postext check $assembled --preset whitepaper --config $preset --json
+& postext check $assembled --preset whitepaper --config $preset --resources (Join-Path $repoRoot 'paper\assets') --json
 if ($LASTEXITCODE -ne 0) { Write-Warning "postext check exited with code $LASTEXITCODE" }
 
 Write-Host "[3/3] Compiling fail-closed whitepaper PDF..."
-& postext pdf $assembled --preset whitepaper --config $preset -o $pdfOut --fail-on syntaxError,typeUnsupported
+& postext pdf $assembled --preset whitepaper --config $preset --resources (Join-Path $repoRoot 'paper\assets') -o $pdfOut --fail-on syntaxError,typeUnsupported
 if ($LASTEXITCODE -ne 0) { throw "postext pdf failed with exit code $LASTEXITCODE" }
 
 Write-Host "[DONE] Compiled PDF -> $pdfOut"

@@ -1,31 +1,180 @@
 {
-  "$schema": "../.agents/postext-config.schema.json",
-  "page": {
-    "sizePreset": "letter",
-    "width": { "value": 21.59, "unit": "cm" },
-    "height": { "value": 27.94, "unit": "cm" },
-    "margins": {
-      "top": { "value": 2.0, "unit": "cm" },
-      "bottom": { "value": 2.0, "unit": "cm" },
-      "left": { "value": 2.0, "unit": "cm" },
-      "right": { "value": 2.0, "unit": "cm" },
-      "mirror": false
-    }
-  },
-  "layout": {
-    "layoutType": "single"
-  },
-  "citations": {
-    "style": "ieee"
-  },
-  "diagrams": {
-    "enabled": true,
-    "theme": "book",
-    "fit": "column",
-    "sourceStyles": "ignore",
-    "font": {
-      "size": { "value": 0.9, "unit": "em" },
-      "labelSize": { "value": 0.95, "unit": "em" }
-    }
-  }
+    "$schema":  "../.agents/postext-config.schema.json",
+    "page":  {
+                 "sizePreset":  "letter",
+                 "width":  {
+                               "value":  21.59,
+                               "unit":  "cm"
+                           },
+                 "height":  {
+                                "value":  27.94,
+                                "unit":  "cm"
+                            },
+                 "margins":  {
+                                 "top":  {
+                                             "value":  2.0,
+                                             "unit":  "cm"
+                                         },
+                                 "bottom":  {
+                                                "value":  2.0,
+                                                "unit":  "cm"
+                                            },
+                                 "left":  {
+                                              "value":  2.0,
+                                              "unit":  "cm"
+                                          },
+                                 "right":  {
+                                               "value":  2.0,
+                                               "unit":  "cm"
+                                           },
+                                 "mirror":  false
+                             }
+             },
+    "layout":  {
+                   "layoutType":  "single"
+               },
+    "citations":  {
+                      "style":  "ieee"
+                  },
+    "diagrams":  {
+                     "enabled":  true,
+                     "theme":  "book",
+                     "fit":  "column",
+                     "sourceStyles":  "ignore",
+                     "font":  {
+                                  "size":  {
+                                               "value":  0.9,
+                                               "unit":  "em"
+                                           },
+                                  "labelSize":  {
+                                                    "value":  0.95,
+                                                    "unit":  "em"
+                                                }
+                              }
+                 },
+    "variables":  {
+                      "footerLogo":  "did-footer-icon",
+                      "footerNote":  "Dean Innovative Design LLC  |  Architectural Position Paper (Working Draft v0.4, CC-BY 4.0)"
+                  },
+    "footer":  {
+                   "elements":  [
+                                    {
+                                        "kind":  "image",
+                                        "id":  "did-logo",
+                                        "parity":  "all",
+                                        "pages":  "body",
+                                        "resourceId":  "{var.footerLogo}",
+                                        "decorative":  true,
+                                        "opacity":  0.65,
+                                        "placement":  {
+                                                          "anchor":  {
+                                                                         "to":  "container",
+                                                                         "edge":  "left"
+                                                                     },
+                                                          "offset":  {
+                                                                         "x":  {
+                                                                                   "value":  0,
+                                                                                   "unit":  "mm"
+                                                                               },
+                                                                         "y":  {
+                                                                                   "value":  0,
+                                                                                   "unit":  "mm"
+                                                                               }
+                                                                     },
+                                                          "size":  {
+                                                                       "width":  "auto",
+                                                                       "height":  {
+                                                                                      "value":  3.8,
+                                                                                      "unit":  "mm"
+                                                                                  }
+                                                                   }
+                                                      }
+                                    },
+                                    {
+                                        "kind":  "text",
+                                        "id":  "pageNumber",
+                                        "parity":  "all",
+                                        "pages":  "all",
+                                        "content":  "{pageNumber}",
+                                        "fontSize":  {
+                                                         "value":  8,
+                                                         "unit":  "pt"
+                                                     },
+                                        "color":  {
+                                                      "hex":  "#295AA3",
+                                                      "model":  "hex",
+                                                      "paletteId":  "main-color"
+                                                  },
+                                        "align":  "right",
+                                        "verticalAlign":  "middle",
+                                        "placement":  {
+                                                          "anchor":  {
+                                                                         "to":  "container",
+                                                                         "edge":  "right"
+                                                                     },
+                                                          "offset":  {
+                                                                         "x":  {
+                                                                                   "value":  0,
+                                                                                   "unit":  "mm"
+                                                                               },
+                                                                         "y":  {
+                                                                                   "value":  0,
+                                                                                   "unit":  "mm"
+                                                                               }
+                                                                     },
+                                                          "size":  {
+                                                                       "width":  "auto",
+                                                                       "height":  {
+                                                                                      "value":  3.8,
+                                                                                      "unit":  "mm"
+                                                                                  }
+                                                                   }
+                                                      }
+                                    },
+                                    {
+                                        "kind":  "text",
+                                        "id":  "footer-notes",
+                                        "parity":  "all",
+                                        "pages":  "body",
+                                        "content":  "{var.footerNote}",
+                                        "fontSize":  {
+                                                         "value":  8,
+                                                         "unit":  "pt"
+                                                     },
+                                        "color":  {
+                                                      "hex":  "#555555",
+                                                      "model":  "hex"
+                                                  },
+                                        "align":  "left",
+                                        "verticalAlign":  "middle",
+                                        "overflow":  "ellipsis-end",
+                                        "placement":  {
+                                                          "anchor":  {
+                                                                         "to":  "#did-logo",
+                                                                         "edge":  "right-of"
+                                                                     },
+                                                          "offset":  {
+                                                                         "x":  {
+                                                                                   "value":  3,
+                                                                                   "unit":  "mm"
+                                                                               },
+                                                                         "y":  {
+                                                                                   "value":  0,
+                                                                                   "unit":  "mm"
+                                                                               }
+                                                                     },
+                                                          "size":  {
+                                                                       "width":  {
+                                                                                     "to":  "#pageNumber",
+                                                                                     "edge":  "left"
+                                                                                 },
+                                                                       "height":  {
+                                                                                      "value":  3.8,
+                                                                                      "unit":  "mm"
+                                                                                  }
+                                                                   }
+                                                      }
+                                    }
+                                ]
+               }
 }
