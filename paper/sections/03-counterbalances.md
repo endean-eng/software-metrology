@@ -8,7 +8,7 @@ Passing end-of-line functional tests frequently conceals internal structural scr
 
 ### 3.2 Supplier Quality (SQE) & Receiving Quarantine
 
-Physical plants rarely cut every component from raw billet; integrating outside subassemblies relies on **PPAP checking fixtures** :index{term="Subassemblies!PPAP checking fixtures" main} and receiving quarantine during directed-source supplier transitions [@kruczek2026twins]. Software factories consuming fast-moving SDKs, sibling services, and MCP servers require analogous executable boundary probes before builder stations wire external dependencies into core paths.
+Physical plants rarely cut every component from raw billet; integrating outside subassemblies relies on **PPAP checking fixtures** :index{term="Subassemblies!PPAP checking fixtures" main} and receiving quarantine during directed-source supplier transitions [@iatf2016qms]. Software factories consuming fast-moving SDKs, sibling services, and MCP servers require analogous executable boundary probes before builder stations wire external dependencies into core paths.
 
 ### 3.3 Material Review Board (MRB), Tool Crib Graduation & 8D CAPA
 
