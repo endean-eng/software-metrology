@@ -1,0 +1,42 @@
+TARGET: modarressi2025nolima.pdf
+VISIBILITY: PUBLIC
+BIBKEY: modarressi2025nolima
+TITLE: NoLiMa: Long-Context Evaluation Beyond Literal Matching
+AUTHOR_OR_ORG: Modarressi, Ali; Deilamsalehy, Hanieh; Dernoncourt, Franck; Bui, Trung; Rossi, Ryan; Yoon, Seunghyun; Schutze, Hinrich
+YEAR: 2025
+IDENTIFIER: PMLR 267 (ICML 2025) / arXiv:2502.05167v3
+LENGTH: 17 pages
+HYDRATION_STATUS: VERIFIED
+
+ONE_LINE_BLURB:
+- ICML 2025 NoLiMa benchmark removes literal query-needle overlap across 13+ LLMs (128K-10M claimed), showing effective context drops to <= 8K-16K tokens.
+
+SECTION_AND_PAGE_MAP:
+- [PAGE 1-2] Abstract, Section 1 (Introduction), and Table 1: ROUGE precision overlap comparison showing NoLiMa R-1=0.069, R-2=0.002, R-L=0.067 vs 0.553-0.966 on prior benchmarks.
+- [PAGE 2-3] Section 2 (Related Work) and Section 3 (NoLiMa design): Table 2 needle template, one-hop vs two-hop latent association links, and character-name randomization.
+- [PAGE 4] Section 3.1 (Haystack Filtering Pipeline) and Figure 1: Contriever embedding distractor removal plus Llama 3.3 70B chunk scanning with manual review.
+- [PAGE 4-6] Section 4.1-4.4 (Experiments & Main Results): Table 3 benchmark results across 13 LLMs (250 to 32K tokens) with Base Score and 85%-threshold Effective Length.
+- [PAGE 6-7] Section 4.4.1-4.4.2 (Latent Hops, Inversion & Placement Depth): Figure 2 (one-hop vs two-hop, default vs inverted order) and Figures 3-4 (full sweep vs last-2K aligned depth).
+- [PAGE 7-9] Section 4.4.3-4.4.4 (CoT, Reasoning Models & Literal-Match Ablations): Tables 4-6 (CoT gains, NoLiMa-Hard with o1/o3-mini/DeepSeek-R1-DL-70B, Direct/MC) and Figure 5 (distractors).
+- [PAGE 9-12] Section 5 (Conclusion), Impact Statement, Acknowledgments, and References.
+- [PAGE 13-17] Appendices A-G: Table 7 (all 5 needle templates), Table 8 (25 model revisions), Table 9 (prompts), Table 10 (64K-128K & GPT-4.1/Gemini 2.5 Flash/Llama 4), Tables 11-12 (1-hop/2-hop), Figure 6.
+
+KEY_METRICS_AND_COHORT:
+- Main cohort: 13 LLMs claiming >= 128K context (5 closed-source, 8 open-weight), plus 3 reasoning models on NoLiMa-Hard and 11 recent/extended models in Appendix E Table 10.
+- Test scale: 5 needle groups (28 keyword pairs, 58 question-needle pairs with default/inverted order), 5 haystacks from 10 open-license books (>50K tokens each), 26 placements = 7,540 tests per context length (11 placements at 64K/128K).
+- Main degradation (Table 3): At 32K tokens, 11 of 13 models fall below 50% of their short-context Base Score (max over 250/500/1K); GPT-4o drops from 99.3% base to 69.7% at 32K (effective length 8K at 0.85x base).
+- Extended and newer models (Table 10): GPT-4.1 (claimed 1M) reaches 16K effective length (97.0% base, 79.8% at 32K, 64.7% at 128K); GPT-4o holds 56.0% at 128K while Gemini 2.0 Flash drops to 16.4%.
+- Reasoning and literal-match ablations: On NoLiMa-Hard (10 hardest pairs, Table 5), GPT-o1 drops from 99.9% base to 31.1% at 32K (o3-mini 18.9%, DeepSeek R1-DL-70B 20.7%); literal-match MC options lift Llama 3.3 70B 32K two-hop accuracy from 25.9% to 87.2% (Table 6).
+- Distractor collapse (Figure 5): Inserting one irrelevant sentence containing query keyword Wq cuts GPT-4o effective length from 8K to 1K.
+
+VERBATIM_ANCHORS:
+- [PAGE 1]: "At 32K, for instance, 11 models drop below 50% of their strong short-length baselines."
+- [PAGE 5]: "With 5 randomly generated haystacks, 58 question-needle pairs, and 26 placements per context length, this setup results in 7,540 tests per context length experiment."
+- [PAGE 7]: "For each token depth in Figure 3(d), as the relative distance between question and fact remains the same regardless of context length, position encoding does not explain the performance drop."
+- [PAGE 8]: "Across all models, performance drops below the 50% mark at 32K context length."
+
+SCOPE_LIMITS_AND_THREATS_TO_VALIDITY:
+- Synthetic single-needle book-snippet benchmark (58 pairs, 5 templates) testing latent world-knowledge/commonsense links; does not directly measure multi-document synthesis, code navigation, or tool-augmented retrieval.
+- Model-vintage boundary: Main results cover 2024-early 2025 models (Appendix E adds GPT-4.1, Gemini 2.5 Flash with thinking budget = 0, Llama 4, Gemma 3); do not assume absolute scores transfer unchanged to later model generations.
+- Manual haystack filtering (distractor and false-answer redaction) was conducted by a single author, and 64K/128K sweeps reduced placements from 26 to 11 (capped at 127,500 tokens).
+- Mechanistic explanations of causal-attention decay and inverted-order degradation are hypothesized rather than proven via internal attention-weight probing.

@@ -1,0 +1,39 @@
+TARGET: becker2025measuring.pdf
+VISIBILITY: PUBLIC
+BIBKEY: becker2025measuring
+TITLE: Measuring the Impact of Early-2025 AI
+AUTHOR_OR_ORG: Becker, Joel and Rush, Nate and Barnes, Elizabeth and Rein, David
+YEAR: 2025
+IDENTIFIER: arXiv preprint arXiv:2507.09089
+LENGTH: 51 pages
+HYDRATION_STATUS: VERIFIED
+
+ONE_LINE_BLURB:
+- METR RCT (16 experienced OSS devs, 246 tasks, early-2025 AI tools) finds allowing AI increases completion time by 19% despite -24% forecast and -20% belief.
+
+SECTION_AND_PAGE_MAP:
+- [PAGE 1-4]: Abstract and Section 1 (Introduction, Background 1.1) - Gap between synthetic/non-fixed-outcome studies and live RCTs; Figure 1 headline slowdown vs. forecasts; Figure 2 design.
+- [PAGE 4-8]: Section 2 (Methodology) - Developer/repo cohort (2.1), pre-randomization forecasting and coin-flip assignment (2.2), Cursor Pro/Claude tooling (2.2.1), log-linear effect estimator `S` (2.3), and screen-recording/survey collection (2.4).
+- [PAGE 8-11]: Section 3 (Results) - Observed +19% slowdown (Figure 4-5), forecast calibration vs. miscalibration (3.1), 74 labeled screen recordings (3.2, Figure 6), and 21-factor analysis (3.3, Table 1).
+- [PAGE 10-12]: Section 4 (Discussion & 4.1 Key Caveats) and Section 5 (Acknowledgments).
+- [PAGE 17-18]: Appendix B (Table 2: Potential misconceptions / negative-scope claims; Table 3: Literature comparison).
+- [PAGE 18-26]: Appendix C - Detailed quantitative and qualitative evaluation of all 21 slowdown factors (C.1 driving, C.2 unclear, C.3 unlikely).
+- [PAGE 27-35]: Appendix D-E - Regression specification `S = exp(beta) - 1`, HC3/cluster/bootstrap CIs, balance checks (Tables 4-5), per-developer heterogeneity (75% slowed), and expert forecasts (Table 6).
+
+KEY_METRICS_AND_COHORT:
+- Cohort: N=16 experienced open-source developers (avg 5 years and 1,500 commits on target repos; paid $150/hr) completing N=246 real issues (136 AI-allowed, 110 AI-disallowed; avg ~2.0 hrs) on mature repos (avg 23,000 stars, 10 years old, >1.1M LOC).
+- Primary RCT effect (Feb-Jun 2025 frontier, primarily Cursor Pro + Claude 3.5/3.7 Sonnet): `S = E[T|AI=1]/E[T|AI=0] - 1 = exp(beta) - 1 = +19%` (raw unadjusted ratio +34%; 75% of developers experience slowdown).
+- Forecast vs. reality gap: developers forecasted -24% pre-task and estimated -20% post-study (despite r=0.64/0.59 relative difficulty calibration); economics experts (N=34) forecasted -39% (-38.7% mean) and ML experts (N=54) forecasted -38% (-38.0% mean).
+- Screen-recording decomposition (74 valid recordings / 84 hrs, filtered from 128 recordings / 143 hrs, ~10s resolution): <44% of Cursor generations accepted (13 tracked devs), 9% of time reviewing/cleaning AI outputs, 4% waiting on generations; 56% report major cleanup edits, 100% report modifying AI code.
+- 21-factor audit (Table 1): 5 factors likely driving slowdown (over-optimism, high repo familiarity, large/complex repos, low AI reliability, implicit tacit context), 10 unclear, 6 unlikely (IDE unfamiliarity, cheating/under-use, dropout, outcome/estimator choice, non-frontier models).
+
+VERBATIM_ANCHORS:
+- [PAGE 1]: "When AI tools are allowed, developers primarily use Cursor Pro, a popular code editor, and Claude 3.5/3.7 Sonnet."
+- [PAGE 3]: "Despite widespread adoption of AI tools and confident predictions of positive speedup from both experts and developers, we observe that AI actually slows down experienced developers in this setting."
+- [PAGE 8]: "We find that when developers use AI tools, they implement issues in 19% more time on average (Figure 1), and nearly all quantiles of observed implementation time see AI-allowed issues taking longer (Figure 5)."
+- [PAGE 12]: "For example, our results are consistent with small greenfield projects or development in unfamiliar codebases seeing substantial speedup from AI assistance."
+
+SCOPE_LIMITS_AND_THREATS_TO_VALIDITY:
+- Setting-specific cohort (Table 2): high-familiarity maintainers on large, mature (>1.1M LOC), high-bar OSS repos; MUST NOT extrapolate to greenfield projects, unfamiliar codebases, junior developers, or non-coding work.
+- Model and tooling vintage boundary: reflects Feb-Jun 2025 tools (Cursor Pro, Claude 3.5/3.7 Sonnet) with low token sampling and standard prompting; does not show future models, better agent scaffolding, or repo-specific fine-tuning fail to speed up this setting.
+- Small developer sample (N=16, non-random recruitment; only 44% had prior Cursor experience despite 93% prior LLM use), unblinded treatment, self-reported task times, and issues scoped to <=2 hours; subgroup factor analyses are underpowered for multiple comparisons.

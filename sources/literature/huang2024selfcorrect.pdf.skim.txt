@@ -1,0 +1,40 @@
+TARGET: huang2024selfcorrect.pdf
+VISIBILITY: PUBLIC
+BIBKEY: huang2024selfcorrect
+TITLE: Large Language Models Cannot Self-Correct Reasoning Yet
+AUTHOR_OR_ORG: Huang, Jie and Chen, Xinyun and Mishra, Swaroop and Zheng, Huaixiu Steven and Yu, Adams Wei and Song, Xinying and Zhou, Denny
+YEAR: 2024
+IDENTIFIER: Local working artifact
+LENGTH: 17 pages
+HYDRATION_STATUS: VERIFIED
+
+ONE_LINE_BLURB:
+- ICLR 2024 study showing LLMs (GPT-3.5/4, Llama-2) degrade on GSM8K, CommonSenseQA, and HotpotQA under intrinsic self-correction without external feedback.
+
+SECTION_AND_PAGE_MAP:
+- [PAGE 1-2]: Abstract, Section 1 Introduction, and Section 2 Background defining intrinsic self-correction vs. oracle/external feedback.
+- [PAGE 3-6]: Section 3 intrinsic vs. oracle self-correction experiments: Table 1 prior-work flaws, Table 2 oracle results, Tables 3-6 intrinsic degradation across models/prompts, and Figs. 1-2 answer-change analysis.
+- [PAGE 7]: Section 4 Multi-Agent Debate vs. Self-Consistency on GSM8K (Table 7) at matched response budgets.
+- [PAGE 7-8]: Section 5 Prompt design confounds in Self-Refine on CommonGen-Hard Constrained Generation (Table 8).
+- [PAGE 8-9]: Section 6-7 Conclusion, external-feedback guidelines, Limitations and Broader Impact, and Reproducibility Statement.
+- [PAGE 9-12]: References.
+- [PAGE 13-17]: Appendix A exact prompts and full example model outputs (Figs. 3-8).
+
+KEY_METRICS_AND_COHORT:
+- Benchmarks and cohorts: GSM8K test set (N=1,319), CommonSenseQA dev set (N=1,221), and HotpotQA closed-book subset (N=100); GPT-3.5-Turbo (0613) uses full sets, while GPT-4 (2023-08-29), GPT-4-Turbo (1106-preview), and Llama-2-70b-chat sample N=200 on GSM8K/CommonSenseQA and N=100 on HotpotQA.
+- Oracle vs. intrinsic self-correction (Tables 2-3): with oracle stopping labels, GPT-3.5 rises from 75.9% to 84.3% (GSM8K) and 75.8% to 89.7% (CommonSenseQA); without oracle labels (2 rounds, 5 calls), GPT-3.5 drops to 74.7% and 41.8%, and GPT-4 drops from 95.5% to 89.0% (GSM8K), 82.0% to 80.0% (CommonSenseQA), and 49.0% to 43.0% (HotpotQA).
+- Intrinsic degradation across models and prompts (Tables 4-6): after 2 rounds, GPT-4-Turbo drops from 91.5% to 90.0% (GSM8K) and 84.0% to 83.0% (CommonSenseQA), while Llama-2-70b-chat drops from 62.0% to 36.5% (GSM8K) and 64.0% to 36.5% (CommonSenseQA); all 3 feedback prompt variants degrade performance.
+- Answer-flip asymmetry (Fig. 1): Correct-to-Incorrect flips exceed Incorrect-to-Correct flips across every tested model and dataset (e.g., GPT-3.5 CommonSenseQA: 39.8% Correct->Incorrect vs. 5.8% Incorrect->Correct; Llama-2 GSM8K: 31.0% vs. 5.5%).
+- Multi-Agent Debate vs. Self-Consistency on full GSM8K with gpt-3.5-turbo-0301 (Table 7): at 6 responses, Debate (round 1) scores 83.2% vs. Self-Consistency 85.3%; at 9 responses, Debate (round 2) scores 83.0% vs. Self-Consistency 88.2%.
+- Prompt-design confound on CommonGen-Hard with gpt-3.5-turbo-0613 (Table 8): explicit single-call Standard Prompting reaches 81.8% concept coverage (vs. Madaan et al. 53.0% -> 61.1% replicated), and adding 7-call self-correction drops it to 75.1%.
+
+VERBATIM_ANCHORS:
+- [PAGE 2]: "Upon closer examination, we observe that the improvements in these studies result from using oracle labels to guide the self-correction process, and the improvements vanish when oracle labels are not available."
+- [PAGE 4]: "Among the remaining instances, the model is more likely to modify a correct answer to an incorrect one than to revise an incorrect answer to a correct one."
+- [PAGE 7]: "Furthermore, for self-consistency with an equivalent number of responses, multi-agent debate significantly underperforms simple self-consistency using majority voting."
+- [PAGE 8]: "Our work shows that current LLMs struggle to self-correct their reasoning without external feedback."
+
+SCOPE_LIMITS_AND_THREATS_TO_VALIDITY:
+- Reasoning-domain scope only: findings apply to intrinsic self-correction on reasoning tasks; authors note self-correction can still work for preference/style/safety alignment where LLMs can judge outputs, or when paired with external verifiers (unit tests, calculators, search, trained verifiers).
+- Model-vintage boundary: evaluated 2023-vintage models (GPT-3.5-Turbo 0301/0613, GPT-4 Aug 2023, GPT-4-Turbo Nov 2023, Llama-2-70b-chat); do not assume these exact numbers transfer unchanged to later RL-trained reasoning models without re-evaluation.
+- Subsample and temperature differences: GPT-4, GPT-4-Turbo, and Llama-2 evaluations use N=200 random samples (N=100 for HotpotQA, omitted from Fig. 1 error analysis due to small sample size) with temperature 1 for GPT-3.5/GPT-4 and temperature 0 for GPT-4-Turbo/Llama-2.

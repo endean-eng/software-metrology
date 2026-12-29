@@ -1,0 +1,40 @@
+TARGET: aleithan2024swebenchplus.pdf
+VISIBILITY: PUBLIC
+BIBKEY: aleithan2024swebenchplus
+TITLE: SWE-Bench+
+AUTHOR_OR_ORG: Aleithan, Reem and Xue, Haoran and Mohajer, Mohammad Mahdi and Nnorom, Elijah and Uddin, Gias and Wang, Song
+YEAR: 2024
+IDENTIFIER: arXiv preprint arXiv:2410.06992
+LENGTH: 14 pages
+HYDRATION_STATUS: VERIFIED
+
+ONE_LINE_BLURB:
+- Audits SWE-bench Full/Lite/Verified for solution leakage and weak tests, then introduces post-cutoff SWE-Bench+ (N=548) showing sharp LLM pass-rate drops.
+
+SECTION_AND_PAGE_MAP:
+- [PAGE 1]: Abstract summarizing SWE-bench Full audit (N=2,294 issues, 12 Python repos) and SWE-Bench+ evaluation drops across 4 model pipelines.
+- [PAGE 2-3]: Section 1 (Introduction) - Motivation, summary of 63.75% suspicious fixes (160/251), 94% pre-cutoff data leakage risk, and Figure 1-2 overview.
+- [PAGE 4-7]: Section 2 (Robustness Analysis of SWE-Bench) - Table 1 taxonomy on 251 passed SWE-Agent+GPT-4 patches, case studies (Figures 3-6), and Table 2 audit of SWE-bench Lite (N=300) and Verified (N=500).
+- [PAGE 8]: Section 3 (Building SWE-Bench+) - Post-cutoff collection (2023-11-01 to 2024-08-22) across 11 Python repos (excluding Django), yielding 548 leak-free instances (Figure 7).
+- [PAGE 8-9]: Section 4 (Robustness of SWE-Bench+) - 4-step patch validation across 4 open-source pipelines and Table 3 breakdown showing weak tests persist (67.72% suspicious among passed).
+- [PAGE 9-10]: Section 5 (Effectiveness-aware Evaluation) - Runtime and API cost analysis (Table 4: avg cost/instance vs. effectiveness-aware cost per truly fixed issue).
+- [PAGE 10-14]: Section 6 (Related Work), Section 7 (Conclusion), and References.
+
+KEY_METRICS_AND_COHORT:
+- SWE-bench Full audit: 251 verified-passing SWE-Agent+GPT-4 patches (filtered from 286 logged); 63.75% (160/251) suspicious: 32.67% (82) solution leak, 14.74% (37) incomplete, 12.75% (32) incorrect, 3.59% (9) wrong files/functions.
+- Adjusted SWE-Agent+GPT-4 resolution rates after removing suspicious fixes: Full drops 12.47% -> 3.97% (Abstract/Fig 1b; Sec 2.2 reports 5.49%), Lite (54/300 passed, 48.14% suspicious) drops 18.0% -> 9.33%, Verified (112/500 passed, 55.36% suspicious, 33.04% solution leak) drops 22.4% -> 10.0%.
+- SWE-Bench+ cohort: N=548 post-cutoff Python issues (2023-11-01 to 2024-08-22, 11 repos, Django excluded, 0% solution leak).
+- Post-validation SWE-Bench+ true resolution rates: SWE-Agent+GPT-4 0.55% (3/548), SWE-RAG+GPT-3.5 0.55% (3/548), SWE-RAG+GPT-4 0.73% (4/548), AutoCodeRover+GPT-4o 3.83% (21/548, down from 18.83% leaderboard); 67.72% avg of test-passing patches still failed manual validation due to weak tests.
+- Cost per truly fixed issue on SWE-Bench+ (Table 4): SWE-Agent+GPT-4 $655.0 ($3.59/inst, 4 min), SWE-RAG+GPT-4 $32.5 ($0.24/inst), AutoCodeRover+GPT-4o $12.61 ($0.46/inst, 4.5 min), SWE-RAG+GPT-3.5 $10.0 ($0.05/inst).
+
+VERBATIM_ANCHORS:
+- [PAGE 1]: "Carlos et al. introduced the SWE-bench dataset, which comprises 2,294 real-world GitHub issues and their corresponding pull requests, collected from 12 widely used Python repositories."
+- [PAGE 2]: "Despite these discrepancies, the changes pass the tests, indicating that the tests are too weak to catch such errors."
+- [PAGE 7]: "However, neither of these new datasets addresses the solution leakage problem, which was the primary motivation for our study."
+- [PAGE 9]: "As shown in Table 3, on average, around 67.72% of the resolved instances did not truly resolve the issue, despite passing all the tests."
+
+SCOPE_LIMITS_AND_THREATS_TO_VALIDITY:
+- Python-only cohort (11 GitHub repos; Django excluded from SWE-Bench+ due to external issue tracking); results do not generalize directly to non-Python ecosystems.
+- Early/mid-2024 model vintage only (GPT-3.5-turbo-16k-0613, GPT-4-1106, GPT-4o-2024-05-13); Claude 3 Opus and Claude 2 runs were abandoned due to token limits, and post-2024 frontier models are untested.
+- SWE-Bench+ eliminates solution leakage and pre-cutoff exposure for 2023-cutoff models, but weak unit tests remain unresolved (67.72% false-positive pass rate among test-passing patches).
+- Internal text discrepancies exist in the preprint (e.g., Abstract/Sec 1 state 3.97% refined Full rate vs. Sec 2.2 stating 5.49%; Sec 5 prose misquotes Table 4 cost rows for SWE-Agent+GPT-4 vs. RAG+GPT-4).

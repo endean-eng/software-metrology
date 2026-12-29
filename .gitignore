@@ -2,11 +2,17 @@
 paper/build/
 dist/
 
-# Local primary PDFs & extractive sidecars (keep copyright/working packets untracked)
-sources/raw/
-sources/sidecars/
+# Public literature: ignore heavy/copyrighted L4 binaries, track co-located TOKENME sidecars
+sources/literature/*
+!sources/literature/*.skim.txt
+!sources/literature/*.why.txt
 
-# Local agent control-plane, Deep Research drops & upstream field report
+# Unpublished working packets & private overlays (indexed locally via TOKENME.local.txt)
+sources/private/
+TOKENME.local.txt
+*.local.txt
+
+# Local agent control-plane, raw text extractions & upstream field report
 .agents/
 
 # OS / Editor noise

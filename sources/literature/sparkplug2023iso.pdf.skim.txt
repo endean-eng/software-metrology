@@ -1,0 +1,42 @@
+TARGET: sparkplug2023iso.pdf
+VISIBILITY: PUBLIC
+BIBKEY: sparkplug2023iso
+TITLE: Sparkplug Specification Version 3.0.0 (ISO/IEC 20237:2023)
+AUTHOR_OR_ORG: Eclipse Sparkplug Contributors
+YEAR: 2023
+IDENTIFIER: ISO/IEC 20237:2023
+LENGTH: 141 pages
+HYDRATION_STATUS: VERIFIED
+
+ONE_LINE_BLURB:
+- Normative IIoT/SCADA specification (v3.0.0, ISO/IEC 20237:2023) defining MQTT topic namespaces, Birth/Death session state, and Protobuf B payloads.
+
+SECTION_AND_PAGE_MAP:
+- [PAGE 1-8]: Title, Table of Contents, and revision history (v1.0 to v3.0.0 AsciiDoc normative release, 2022-11-16).
+- [PAGE 9-18]: Chapter 1 Introduction (rationale, MQTT topic/state/payload goals, terminology, BCP 14 normative keywords, MQTT v3.1.1/v5.0 references).
+- [PAGE 19-24]: Chapters 2-3 Principles and Architecture (Pub/Sub, Report by Exception, Continuous Session Awareness, Birth/Death certificates, infrastructure roles).
+- [PAGE 25-37]: Chapter 4 Topics and Messages (`spBv1.0` namespace, 9 message types: NBIRTH, NDEATH, DBIRTH, DDEATH, NDATA, DDATA, NCMD, DCMD, STATE).
+- [PAGE 38-65]: Chapter 5 Operational Behavior (UTC timestamps, case sensitivity, Host/Edge/Device session establishment, bdSeq/seq rules, message ordering).
+- [PAGE 66-103]: Chapter 6 Payloads (Sparkplug B Google Protocol Buffers proto2 schema, DataType enums, Metric/MetaData/PropertySet/DataSet/Template specs).
+- [PAGE 104-112]: Chapters 7-9 Security (non-normative TLS, auth, ACLs), High Availability (non-normative clustering/failover), and Acknowledgements.
+- [PAGE 113-117]: Chapter 10 Conformance (4 profiles: Edge Node, Host Application, Compliant MQTT Server, Aware MQTT Server) and Appendix A Open Source.
+- [PAGE 118-141]: Chapter 12 Appendix B consolidated non-normative index of TCK normative statements (`tck-id-*`).
+
+KEY_METRICS_AND_COHORT:
+- Topic grammar (`tck-id-topic-structure`): `namespace/group_id/message_type/edge_node_id/[device_id]`, with `spBv1.0` required for Sparkplug B (Sparkplug A deprecated/omitted).
+- Session state coupling: NBIRTH requires `seq=0`, QoS 0, `retain=false`, `Node Control/Rebirth` (boolean `false`), and `bdSeq` matching the MQTT CONNECT Will Message (NDEATH) starting at 0 and incrementing per CONNECT.
+- Data sequencing: NDATA/DDATA increment `seq` by 1 per Edge Node message, wrapping from 255 to 0; all timestamps MUST be UTC.
+- Payload encoding: Google Protocol Buffers (`syntax = "proto2"`) supporting scalar/array types, metric aliases, PropertySet metadata, DataSets, and Templates.
+- Conformance profiles: 4 target profiles; Sparkplug Compliant MQTT Servers require QoS 0, QoS 1, Will Messages (retain + QoS 1), and retain flag; Sparkplug Aware MQTT Servers additionally store and republish latest NBIRTH/DBIRTH retained under `$sparkplug/certificates/...`.
+
+VERBATIM_ANCHORS:
+- [PAGE 9]: "Eclipse Sparkplug provides an open and freely available specification for how Edge of Network Gateways (Sparkplug Edge Nodes) or native MQTT enabled end devices and Sparkplug Host Applications communicate bi-directionally within an MQTT Infrastructure."
+- [PAGE 17]: "Security is not directly addressed in the Sparkplug Specification with normative statements. However, security should be addressed appropriately in every Sparkplug system."
+- [PAGE 25]: "All MQTT clients using the Sparkplug specification MUST use the following topic namespace structure: namespace/group_id/message_type/edge_node_id/[device_id]"
+- [PAGE 28]: "NBIRTH messages MUST be published with MQTT QoS equal to 0 and retain equal to false."
+
+SCOPE_LIMITS_AND_THREATS_TO_VALIDITY:
+- Security (Chapter 7: TLS, authentication, ACLs) and High Availability (Chapter 8: broker clustering, load balancing) are explicitly non-normative; compliance alone does not guarantee transport encryption or authorization.
+- Sparkplug A (`spAv1.0`) is deprecated and omitted from v3.0.0; only Sparkplug B (`spBv1.0`) is normatively specified.
+- MQTT wire transport semantics are deferred to OASIS MQTT v3.1.1 (ISO/IEC 20922:2016) and MQTT v5.0; Sparkplug does not specify clock synchronization mechanisms beyond requiring accurate UTC timestamps.
+- Standard MQTT brokers (Compliant profile) do not cache NBIRTH/DBIRTH payloads; stored birth certificates on `$sparkplug/certificates/...` reflect birth-time values rather than live post-NDATA/DDATA state.

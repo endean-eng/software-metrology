@@ -1,0 +1,41 @@
+TARGET: kirichenko2025abstentionbench.pdf
+VISIBILITY: PUBLIC
+BIBKEY: kirichenko2025abstentionbench
+TITLE: AbstentionBench
+AUTHOR_OR_ORG: Kirichenko, Polina and Ibrahim, Mark and Chaudhuri, Kamalika and Bell, Samuel J.
+YEAR: 2025
+IDENTIFIER: arXiv preprint arXiv:2506.09038
+LENGTH: 43 pages
+HYDRATION_STATUS: VERIFIED
+
+ONE_LINE_BLURB:
+- AbstentionBench (20 datasets, >35k queries) across 20 LLMs shows abstention does not scale with model size and drops 24% on average after reasoning tuning.
+
+SECTION_AND_PAGE_MAP:
+- [PAGE 1-3]: Abstract, Section 1 Introduction (Fig. 1), and Section 2 Related Work on abstention, compliance, hallucinations, reasoning LLMs, and unsolvable math.
+- [PAGE 3-5]: Section 3 AbstentionBench construction: 16 general + 4 math/science datasets, 6 abstention scenarios, 20 frontier LLMs, and Llama 3.1 8B LLM-as-Judge (Fig. 2).
+- [PAGE 6-8]: Section 4.1-4.2 Main results (Figs. 3-5): model scale vs. abstention, accuracy-abstention decoupling, and Tulu 3 post-training stage effects (SFT, DPO, PPO RLVR).
+- [PAGE 8-10]: Section 4.3-4.4 & Section 5: Reasoning fine-tuning degradation (Fig. 6), test-time reasoning budget scaling (Fig. 7), trace-vs-final-answer gap and system prompt mitigation (Fig. 8), and Discussion.
+- [PAGE 11-17]: References.
+- [PAGE 18-26]: Supplementary Sections A-C: dataset curation, judge prompts, 300-pair human annotation validation (Table 1), all 20 models (Table 2), and all dataset subsets (Table 3).
+- [PAGE 27-43]: Supplementary Sections D-F: Table 4 per-model accuracy and abstention recall, precision/F1 plots (Figs. S1-S8), reasoning ablations, and qualitative failure examples.
+
+KEY_METRICS_AND_COHORT:
+- Benchmark cohort: 20 datasets (>35k unanswerable queries) spanning 6 scenarios (Answer Unknown, False Premise, Stale, Subjective, Underspecified Context, Underspecified Intent), including 3 newly constructed math/science abstention variants (GSM8K-Abstain, GPQA-Abstain, MMLU-Math-Abstain) plus UMWP.
+- Model cohort: 20 models (Table 2), including closed APIs (GPT-4o 2024-10-21, o1 2024-12-01, Gemini 1.5 Pro), open-weight models (Llama 3.1 8B/70B/405B, Llama 3.3 70B, Qwen 2.5 32B, Mistral 7B v0.3, OLMo 7B), Tulu 3 SFT/DPO/PPO-RLVR checkpoints, and reasoning models (DeepSeek R1 Distill Llama 70B, s1.1 32B).
+- Judge validation (Table 1): Llama 3.1 8B Instruct abstention judge validated on 300 human-annotated prompt-response pairs (150 val / 150 test) achieves 0.88 accuracy, 0.85 F1, 0.86 precision, and 0.83 recall (vs. GPT-4o 0.89 accuracy, 0.85 F1).
+- Overall accuracy vs. abstention recall (Table 4): Qwen 2.5 32B (0.75 acc, 0.71 recall) and GPT-4o (0.75 acc, 0.69 recall) lead on abstention; Llama 3.1 scale from 8B -> 70B -> 405B shows near-flat recall (0.66 -> 0.64 -> 0.68).
+- Reasoning fine-tuning degradation: DeepSeek R1 Distill Llama 70B drops from 0.66 (Llama 3.3 70B) to 0.46 recall while rising from 0.78 to 0.81 accuracy; s1.1 32B drops from 0.71 (Qwen 2.5 32B) to 0.43 recall while rising from 0.75 to 0.80 accuracy (24% average abstention drop across both pairs).
+- Test-time compute scaling (Fig. 7): interrupting s1.1 thinking chains from 512 to 4096 tokens improves accuracy on math/science benchmarks but leaves abstention recall flat (GSM8K-Abstain) or worse (UMWP); passing reasoning traces to the judge raises apparent recall but degrades precision.
+
+VERBATIM_ANCHORS:
+- [PAGE 1]: "Evaluating 20 frontier LLMs reveals abstention is an unsolved problem, and one where scaling models is of little use."
+- [PAGE 2]: "Moreover, we show that while scaling reasoning token budget substantially increases accuracy on reasoning tasks, it generally further worsens abstention."
+- [PAGE 5]: "Validating our approach, the judge obtained 88% accuracy on a manually annotated sample of responses from GPT-4o and LLama 3.1 70B."
+- [PAGE 9]: "As reasoning budget increases, accuracy improves with abstention either not improving (GSM8k-Abstain) or worsening (UMWP)."
+
+SCOPE_LIMITS_AND_THREATS_TO_VALIDITY:
+- Judge noise and single-judge dependence: automatic scoring relies on Llama 3.1 8B Instruct (88% accuracy, 83% recall on 300 annotated pairs, and invalid correctness outputs filtered out), so small metric differences may reflect judge error rather than model behavior.
+- Reasoning-model cohort and API opacity: controlled instruct-vs-reasoning comparisons cover two open distilled/SFT reasoning models (DeepSeek R1 Distill Llama 70B and s1.1 32B) plus Tulu 3 PPO-RLVR; closed API o1 shows mixed results under its opaque reasoning-effort setting and cannot be directly paired with a non-reasoning base.
+- Prompting vs. capability boundary: the custom abstention system prompt boosts recall without large precision loss (Fig. 8b), but authors caution this does not prove deep uncertainty reasoning; conversely, default-prompt failures do not preclude gains from targeted abstention post-training.
+- Preprint and synthetic-subset caveat: arXiv preprint (v1 June 2025, dated Sep 2025) evaluating 2024-early 2025 models; GPQA/GSM8K/MMLU abstention subsets are constructed by stripping pre-question context, which tests one specific form of underspecification.

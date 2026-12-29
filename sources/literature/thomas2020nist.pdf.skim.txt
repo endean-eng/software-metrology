@@ -1,0 +1,43 @@
+TARGET: thomas2020nist.pdf
+VISIBILITY: PUBLIC
+BIBKEY: thomas2020nist
+TITLE: Economics of Manufacturing Machinery Maintenance: A Survey and Analysis of U.S. Costs and Benefits
+AUTHOR_OR_ORG: Thomas, Douglas S. and Weiss, Brian A.
+YEAR: 2020
+IDENTIFIER: 10.6028/NIST.AMS.100-34
+LENGTH: 52 pages
+HYDRATION_STATUS: VERIFIED
+
+ONE_LINE_BLURB:
+- NIST AMS 100-34 survey (N=71 U.S. discrete manufacturers, 2016) estimating $74.5B in maintenance costs and $119.1B in preventable maintenance losses.
+
+SECTION_AND_PAGE_MAP:
+- [PAGE 1-8]: Title, Abstract, Table of Contents, Executive Summary (2016 national cost/loss totals and quartile comparisons), and Acronyms.
+- [PAGE 9-13]: Section 1 Introduction (PdM/PM/RM definitions, NAICS 321-339 discrete manufacturing scope excluding 324/325, problem-based vs. solution-based cost analysis).
+- [PAGE 14-17]: Section 2 Maintenance Strategies (Reactive, Preventive, Predictive maintenance definitions and strategy advancement).
+- [PAGE 18-21]: Section 3 Survey and Sampling (sample size equations, 90% CI formula, Table 3.1 mailing stratification, Table 3.2 response matrix N=71).
+- [PAGE 22-30]: Section 4 Maintenance Costs and Associated Inventory Costs (direct expenditures Tables 4.1-4.2, faults/failures Table 4.3, buffer inventory Table 4.4).
+- [PAGE 31-37]: Section 5 Losses due to Maintenance Issues (unplanned downtime Table 5.1, defects Table 5.2, lost sales Table 5.3, injuries/deaths Table 5.4).
+- [PAGE 38-40]: Section 6 Perceived Benefits of Advancing Maintenance Strategies (Table 6.1 perceived PdM benefits).
+- [PAGE 41-44]: Section 7 Observed Benefits of Preventive and Predictive Maintenance (Tables 7.1-7.4 distribution and quartile/investment comparisons).
+- [PAGE 45-52]: Section 8 Summary (Tables 8.1-8.2 consolidated costs, losses, and observed benefits), Bibliography, and Appendix A Survey Instrument.
+
+KEY_METRICS_AND_COHORT:
+- Cohort and denominator: N=71 filtered survey responses across U.S. discrete manufacturing (NAICS 321-339 excluding 324/325), scaled to 2016 national values ($1.5T value added) using Census ASM/EC/CBP data with 90% CIs (`z = 1.645`).
+- 2016 Maintenance Costs (Table 8.1): $74.5B total (90% CI: $50.8B-$103.3B), comprising $57.3B direct maintenance, $16.3B additional fault/failure costs, and $0.9B buffer inventory carrying costs.
+- 2016 Preventable Losses (Table 8.1): $119.1B total (90% CI: $43.9B-$197.3B), comprising $18.1B unplanned downtime, $0.8B defects, and $100.2B lost sales ($31.2B defects, $69.0B delays); combined costs and losses = $193.6B; 16.03 injuries and 0.05 deaths per million employees.
+- Maintenance mix (Table 7.1): Average establishment split was 45.7% reactive (RM), 31.8% preventive (PM), 17.3% predictive (PdM), and 4.7% other.
+- Top 25% vs. bottom 25% RM (Table 7.2): High-RM establishments had 3.28x total downtime (13.0% vs. 4.0%), 7.17x maintenance-related downtime, 16.00x defect rate (3.3% vs. 0.2%), 2.81x lost sales from defects, 2.37x lost sales from delays, and 4.89x inventory increases.
+- PdM vs. PM (<50% RM subgroup, Table 7.3) & Perceived PdM (Table 6.1): Top 50% PdM had 15% less downtime, 87% lower defect rate, and 66% less inventory increase; perceived PdM adoption benefit = $73.8B ($6.5B downtime + $67.3B sales).
+
+VERBATIM_ANCHORS:
+- [PAGE 4]: "This report examines costs of machinery maintenance along with losses due to inadequate maintenance strategies in discrete manufacturing (NAICS 321-339, excluding NAICS 324 and 325) using data collected from U.S. manufacturers."
+- [PAGE 7]: "The top 25 % of those establishments relying on reactive maintenance was associated with 3.3 times more downtime than those in the bottom 25 %."
+- [PAGE 41]: "On average, establishment maintenance practices were 17.3 % predictive maintenance, 31.8 % preventive maintenance, and 45.7 % reactive maintenance (see Table 7.1)."
+- [PAGE 42]: "Given the small sample in these different groupings, many of the differences are not statistically significant, making them anecdotal evidence;"
+
+SCOPE_LIMITS_AND_THREATS_TO_VALIDITY:
+- Small subgroup sample size (N=71 total) yields wide 90% confidence intervals (e.g., total costs and losses $94.7B-$300.7B) and leaves most Table 7.2-7.4 and Table 8.2 comparisons statistically non-significant; authors explicitly label Table 8.2 as anecdotal.
+- Observational cross-sectional associations do not establish causality; firms adopting PdM/PM may simultaneously deploy other quality and operational controls, and several PdM subgroup metrics showed counterintuitive ratios.
+- Scope excludes process and nondurable manufacturing subsectors (NAICS 311-316, 324 chemical, 325 petroleum) due to zero survey responses and distinct continuous-process dynamics; figures reflect 2016 U.S. dollars only.
+- Many surveyed establishments do not formally track maintenance-specific downtime or lost sales, introducing higher respondent estimation error than Census ASM payroll benchmarks.

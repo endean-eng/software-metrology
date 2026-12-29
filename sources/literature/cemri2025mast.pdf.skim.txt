@@ -1,0 +1,41 @@
+TARGET: cemri2025mast.pdf
+VISIBILITY: PUBLIC
+BIBKEY: cemri2025mast
+TITLE: Why Do Multi-Agent LLM Systems Fail?
+AUTHOR_OR_ORG: Cemri, Mert and Pan, Melissa Z. and Yang, Shuyi and Agrawal, Lakshya A. and Chopra, Bhavya and Tiwari, Rishabh and Keutzer, Kurt and Parameswaran, Aditya and Klein, Dan and Ramchandran, Kannan and Zaharia, Matei and Gonzalez, Joseph E. and Stoica, Ion
+YEAR: 2025
+IDENTIFIER: NeurIPS 2025 Datasets and Benchmarks / arXiv:2503.13657v3
+LENGTH: 47 pages
+HYDRATION_STATUS: VERIFIED
+
+ONE_LINE_BLURB:
+- NeurIPS 2025 study introducing MAST (14 failure modes in 3 categories) and MAST-Data (1642 traces across 7 MAS frameworks) with an o1 LLM-as-a-Judge annotator.
+
+SECTION_AND_PAGE_MAP:
+- [PAGE 1-3]: Abstract, Section 1 (Introduction), Figure 1 (MAST taxonomy with 1642-trace prevalences), and Table 1 (MAST-Data configuration across 7 MAS frameworks and 4 model families).
+- [PAGE 4-7]: Section 2 (Related Work) and Section 3 (MAST-Data construction: Grounded Theory on 150 traces, 3-round human IAA, Table 2 o1 LLM-as-a-Judge validation, out-of-domain generalization).
+- [PAGE 7-8]: Section 4 (MAST Taxonomy) detailing 3 categories (FC1 System Design Issues, FC2 Inter-Agent Misalignment, FC3 Task Verification), 14 failure modes, and 3 core insights.
+- [PAGE 8-10]: Section 5 (Failure breakdown on 210 traces in Figure 4, model vs architecture comparisons, primacy of system design) and Section 6 (Conclusion).
+- [PAGE 11-16]: References (80 citations).
+- [PAGE 17-24]: Appendices A-F covering full FM definitions, Figure 5/Table 3 MAS overview, agentdash library, correlation matrices (Figures 6-7), and LLM/framework comparisons (Figures 8-9).
+- [PAGE 25-30]: Appendices G-K covering tactical vs structural strategies (Table 4), AG2/ChatDev intervention case studies (Table 5, Figures 10-11), open-source models (Table 6), success correlations (Tables 7-8), and judge API costs (Table 9).
+- [PAGE 31-47]: Appendices L-N with AG2/ChatDev intervention prompts and illustrative trace examples for all failure modes.
+
+KEY_METRICS_AND_COHORT:
+- Dataset cohort: N = 1642 annotated MAS execution traces across 7 open-source frameworks (ChatDev, MetaGPT, HyperAgent, AppWorld, AG2 MathChat, Magentic-One, OpenManus) and 4 model families (GPT-4/4o/4o-mini, Claude-3.7-Sonnet, Qwen2.5-Coder-32B-Instruct, CodeLlama-7b-Instruct-hf), plus MAST-Data-human (21 expert-annotated traces).
+- Observed SOTA MAS failure rates range from 41% to 86.7% across the 7 studied open-source frameworks; across all 1642 traces (Figure 1), failure categories split into 44.2% FC1 (System Design), 32.3% FC2 (Inter-Agent Misalignment), and 23.5% FC3 (Task Verification).
+- Taxonomy validation: Grounded Theory over 150 traces (averaging >15,000 lines each) by 6 experts; 3-round human IAA on 15 traces achieved Cohen's kappa = 0.88; few-shot OpenAI o1 LLM annotator achieved 94% accuracy, F1 = 0.80, kappa = 0.77 in-domain (Table 2) and kappa = 0.79 on 2 unseen MAS/benchmarks.
+- Model vs architecture contrasts on ProgramDev-v2 (Section 5.1, Appendix F): within MetaGPT, GPT-4o had 39% fewer FC1 failures than Claude-3.7-Sonnet; with GPT-4o, MetaGPT had 60-68% fewer FC1/FC2 failures than ChatDev but 1.56x more FC3 verification failures.
+- Tactical intervention case studies (Table 5): on ChatDev ProgramDev-v0 (32 tasks), baseline accuracy 25.0% rose +9.4% to 34.4% (improved prompts) and +15.6% to 40.6% (cyclic topology with CTO gate); on AG2 GSM-Plus (200 tasks, GPT-4o), baseline 84.25% rose to 89.00% (prompt) and 88.83% (topology, p = 0.03); mean o1 annotator cost was $1.80/trace (Table 9).
+
+VERBATIM_ANCHORS:
+- [PAGE 1]: "We introduce MAST-Data, a comprehensive dataset of 1600+ annotated traces collected across 7 popular MAS frameworks."
+- [PAGE 2]: "We define failures as instances where the MAS does not achieve its intended task objectives."
+- [PAGE 8]: "During our GT analysis of MAS traces, we find that many existing verifiers perform only superficial checks, despite being prompted to perform thorough verification"
+- [PAGE 9]: "Although first step interventions lead to performance gains, not all failure modes are resolved, and task completion rates still remain low, indicating that more substantial improvements are needed."
+
+SCOPE_LIMITS_AND_THREATS_TO_VALIDITY:
+- Authors explicitly note MAST is not exhaustive; moderate inter-mode correlations (up to 0.63 between FM-1.4 and FM-2.1 in Figure 7) can cause automated evaluators to conflate distinct root causes with similar surface symptoms.
+- Scale-up labels across 1642 traces rely on an OpenAI o1 LLM-as-a-Judge (kappa = 0.77 vs human experts, recall = 0.77, precision = 0.833) rather than full human annotation; only 21 traces in MAST-Data-human carry triple-expert labels.
+- Cross-framework counts in Figure 4 reflect different underlying tasks and benchmarks per MAS and must not be read as head-to-head MAS leaderboards; open-source model tests (Qwen2.5-Coder-32B, CodeLlama-7b) cover only ChatDev and MetaGPT.
+- Model vintage is early-to-mid 2025 (GPT-4/4o, Claude-3.7-Sonnet, Qwen2.5, CodeLlama); tactical prompt/topology interventions improved accuracy by at most +15.6% while leaving overall completion rates low (e.g., 40.6% on ProgramDev-v0).

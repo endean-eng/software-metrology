@@ -1,0 +1,40 @@
+TARGET: petrovic2021practical.pdf
+VISIBILITY: PUBLIC
+BIBKEY: petrovic2021practical
+TITLE: Practical Mutation Testing at Scale: A View from Google
+AUTHOR_OR_ORG: Petrovic, Goran; Ivankovic, Marko; Fraser, Gordon; Just, Rene
+YEAR: 2021
+IDENTIFIER: 10.1109/TSE.2021.3107634
+LENGTH: 13 pages
+HYDRATION_STATUS: VERIFIED
+
+ONE_LINE_BLURB:
+- IEEE TSE 2021 Google study (16.9M mutants, 776.7K CLs) showing diff-based arid-node suppression and AST-context selection make mutation testing scalable.
+
+SECTION_AND_PAGE_MAP:
+- [PAGE 1-2] Abstract and Section 1 (Introduction): Google codebase scale (2B LOC, 150M+ daily tests), coverage vs mutation testing example, and 3 core scalability ideas.
+- [PAGE 2-4] Section 2 (Mutation Testing at Google): Figure 1 pipeline, Bazel line-coverage prerequisite (Section 2.1), 5 operators across 10 languages (Section 2.2, Table 1), 1-per-line and 7x-files cap (Section 2.3), Critique reporting (Section 2.4, Figure 3).
+- [PAGE 4-6] Section 3 (Suppressing Unproductive Mutants): Equation 1 recursive arid(N) definition, 4 expert heuristic categories (Table 2), 200+ fuzzy name rules, and productivity rise from 15% to 89%.
+- [PAGE 6-8] Section 4 (Mutation Operator Selection Strategies): Listings 1-2 (random vs targeted), AST pivot triplets (lca, u, v), Jaccard similarity (Eq. 2), and k-MinHash fingerprinting (Eq. 3).
+- [PAGE 8-10] Section 5.1-5.2 (Evaluation Setup & RQ1 Mutant Suppression): Tables 3-5 and Figure 6 comparing traditional, 1-per-line, and arid-1-per-line generation across 5,000 sampled CLs.
+- [PAGE 10-12] Section 5.3-5.5 (RQ2 Survivability, RQ3 Productivity, RQ4 Mutation Context): Figures 7-9 evaluating operator/language survivability, developer feedback productivity, and context-based gains.
+- [PAGE 12-13] Section 6 (Related Work), Section 7 (Conclusions), References, and author biographies.
+
+KEY_METRICS_AND_COHORT:
+- Deployment scale: Used by >24,000 developers across >1,000 Google projects (2B LOC monorepo, >150M daily test executions, 40,000 daily change submissions).
+- Mutant dataset (Tables 3-4): N = 776,740 changelists, 16,935,148 generated mutants across 10 languages (5 operators: SBR 68.0%, UOI 18.5%, LCR 7.7%, ROR 4.0%, AOR 1.8%; ABS excluded), 2,110,489 reported mutants, and 66,798 with explicit developer feedback; overall kill rate 87.5% (12.5% survivability).
+- RQ1 suppression (Table 5, N = 5,000 sampled CLs): Median generated mutants per CL drops from 820 (no suppression, IQR 460-1734) to 77 (1-per-line, IQR 31-138) to 7 (arid-1-per-line, IQR 3-19; Mann-Whitney U p < 0.0001).
+- Developer productivity: Unproductive mutant rate fell from 85% initially to 11% (productivity rose from 15% to 80% with early logging/time/flag heuristics, and to 89% with >100 arid rules; 82% aggregate across feedback; Java 87.2% vs Python 70.6%).
+- RQ4 context-based selection (Context dataset N = 4,068,241 mutants across C++, Java, Go, Python): AST pivot-multiset MinHash selection increases survival probability by >40% and probability of a Please fix productive mutant by nearly 50% vs random selection.
+
+VERBATIM_ANCHORS:
+- [PAGE 5]: "So far, we have accumulated more than one hundred rules for arid node detection."
+- [PAGE 6]: "In total, we have accumulated fuzzy name suppression rules for more than 200 function families."
+- [PAGE 9]: "16,935,148 mutants were generated, out of which 2,110,489 were reported. Out of all reported mutants, 66,798 received explicit developer feedback."
+- [PAGE 10]: "As shown in Table 5, the median number of generated mutants is 820 for traditional mutagenesis, 77 for 1-per-line selection, and only 7 for arid-1-per-line selection."
+
+SCOPE_LIMITS_AND_THREATS_TO_VALIDITY:
+- Single-company ecosystem: Results reflect Google's monorepo, Bazel line-coverage infrastructure, Critique review workflow, and Google style guides; external teams without fast per-line test mapping or review-integrated feedback may see different costs and productivity.
+- Non-traditional mutation score: The 87.5% kill rate is NOT a classical full-codebase mutation score because mutagenesis is probabilistic (at most 1 mutant per changed covered line, arid nodes excluded, reported mutants capped at 7x changed files).
+- Sparse explicit feedback and language exclusions: Only 66,798 of 2,110,489 reported mutants (3.2%) received explicit developer feedback (unmarked mutants excluded from productivity metrics); SQL, Common Lisp, and Kotlin were excluded from per-language analyses, and RQ4 covers only C++, Java, Go, and Python.
+- Unsound heuristics trade recall for usability: Fuzzy name-matching and AST-shape suppression rules can suppress some productive mutants, and the paper does not measure whether suppressed mutants hid real escaped defects.

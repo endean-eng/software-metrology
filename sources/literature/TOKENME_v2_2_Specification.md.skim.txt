@@ -1,0 +1,42 @@
+TARGET: TOKENME_v2_2_Specification.md
+VISIBILITY: PUBLIC
+BIBKEY: dean2026tokenme
+TITLE: TOKENME.txt: A Declarative Epistemic State, Polymorphic Coordinate, and Merkle Verification Specification for Multi-Agent Repositories (v2.2)
+AUTHOR_OR_ORG: Dean, Elijah N. (Dean Innovative Design LLC)
+YEAR: 2026
+IDENTIFIER: 10.5281/zenodo.24117917
+LENGTH: 273 lines
+HYDRATION_STATUS: VERIFIED
+
+ONE_LINE_BLURB:
+- TOKENME v2.2 specification defining a declarative, Merkle-verified repository state manifest (`TOKENME.txt`) and zero-dependency `tokenme-sync.py` compiler.
+
+SECTION_AND_PAGE_MAP:
+- [L1-L22]: Header metadata (v2.2, `tokenme-sync.py` v2.2.1, CC-BY 4.0/MIT, DOI `10.5281/zenodo.24117917`) and Section 1 Abstract (Mipmap Pyramid L0-L4 framing).
+- [L25-L36]: Section 2 The Problem (blind grep O(N) context tax, AGENTS.md 60-150 line ceiling, single-state isolation against logit bleed).
+- [L39-L60]: Section 3 The Repository Context Triad (`README.md` vs. `AGENTS.md` vs. `TOKENME.txt` table) and Section 3.1 rationale for `.txt` over `.md`.
+- [L63-L99]: Section 4 Unified v2.2 Manifest Schema (7 canonical sections, 9-archetype budgets, `ADR-017` non-blocking budget advisories, `[#ovrd]` locks, dual-hash auto-ack, `[SIG_DRIFT]`).
+- [L102-L163]: Section 5 Clamped Hop-Distance Sharding (`S_trigger(d)` equation and table), hysteresis compaction (`--compact`), and Mermaid retrieval/maintenance flowchart.
+- [L167-L187]: Section 6 Multi-Tier Merkle Verification (3-tuple ADR grammar, CRLF-normalized `STATE_ROOT` cascade, L4 opaque asset pre-filter and `.l3.txt` sidecars).
+- [L190-L224]: Section 7 Deterministic Agent Triage (`--triage`), atomic `--ack`, CLI quickstart, and human-only TTY-gated `--override-budget`.
+- [L227-L244]: Section 8 Declarative Maintenance Execution Profiles (Profile A Decoupled Cold Triage vs. Profile B Bounded Opportunistic Write-Back <= 35,000 tokens).
+- [L247-L273]: Section 9 Contributing Native Language Extractors (`SYMBOL_EXTRACTORS` dataclass contract and 5 zero-dependency contribution requirements).
+
+KEY_METRICS_AND_COHORT:
+- Root and shard token budgets (`k_safe = 2.8` UTF-8 B/tok): unsharded monolith <= 3,000 tok (8,400 B); sharded root `d=0` <= 1,500 tok (4,200 B); hop relaxation `S_trigger(d) = min(4000, floor(1500 * (1 + 0.50 * d)))` capped at 4,000 tok (11,200 B) for `d >= 4`.
+- Sharding and compaction guards: child shard spawns when >= 2 files, >= 375 tok (25% floor), and exceeding parent ceiling, `OPAQUE_SHARD_COUNT_THRESHOLD >= 8`, or `SHARD_TRIGGER_SYMBOLS > 75`; hysteresis merge floor at 35% of child ceiling with parent <= 65%.
+- Multi-tier Merkle verification: LF-normalized SHA-256 leaf digests (`L_leaf = 6` hex), child shard rollups, and root `STATE_ROOT` (`L_root = 8` hex) over `AGENTS.md` + masked `TOKENME.txt`, verified by `--check` in `< 2.0 ms`.
+- Dual-hash tracking (`content_8hex:struct_6hex`): comment-only edits (`s0 = s1`) auto-ack on `--sync`; structural/governance edits (`s0 != s1`) prepend stateless `[SIG_DRIFT: s0->s1]` and fail `--check` (`Exit 2`) until acknowledged.
+- Opaque L4 demotion thresholds: pre-filter excludes rasters `< 512 B` or `< 128x128 px` and SVGs `< 2,048 B` without `<text>`/`id=`; demotes flat PDFs `> 5 pages` or `> 5 MB`, vector PDFs `> 15 pages` or `> 10 MB`, and raster/CAD `> 10 MB` to `.l3.txt` sidecars bound by 12-hex `# L4_SOURCE_HASH`.
+
+VERBATIM_ANCHORS:
+- [L17]: "Existing conventions address human onboarding (`README.md`), external web-scraper indexing (`llms.txt`), and imperative execution rules (`AGENTS.md`)."
+- [L57]: "Static site generators (MkDocs, Docusaurus, Astro, Eleventy) and prose linters (`markdownlint`, `vale`, `cspell`) routinely glob `**/*.md`."
+- [L90]: "Byte-ceiling and edge-count overruns across `[PURPOSE]`, `[TOPOLOGY]`, and `[FILES]` Column 5 **never** mutate `TOKENME*.txt` with in-band `[BUDGET_EXCEEDED]` tags and **never** fail `--check` (`Exit 0`)."
+- [L229]: "By default, `TOKENME` v2.2 ships with **Profile A (Decoupled Cold Triage)** active in `AGENTS.md`."
+
+SCOPE_LIMITS_AND_THREATS_TO_VALIDITY:
+- Specification and reference-compiler document rather than a controlled multi-repository empirical benchmark; claimed `60%+` blind-grep waste and `< 2.0 ms` check latency are design/reference figures without a reported multi-repo study cohort.
+- Core `tokenme-sync.py` natively parses only Python (`.py`, `.pyi`) via stdlib `ast`; non-Python languages rely on string-safe comment stripping plus agent-populated Column 4 `syms=[...]`/`keys=[...]` declarations unless custom extractors are contributed.
+- Authored by the repository's own author (self-authored normative standard, v2.2, Dec 2026); readers must not treat it as an external consensus standard or extrapolate v2.2 mechanics directly to later v3.0/ADR-022 extensions not in this text.
+- Budget overage overrides (`--override-budget`) require an interactive TTY and human CSPRNG challenge, so headless CI pipelines cannot self-mint `[#ovrd:xxxxxx]` locks.

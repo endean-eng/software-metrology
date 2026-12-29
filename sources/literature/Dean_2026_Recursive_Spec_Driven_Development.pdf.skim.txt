@@ -1,0 +1,40 @@
+TARGET: Dean_2026_Recursive_Spec_Driven_Development.pdf
+VISIBILITY: PUBLIC
+BIBKEY: dean2026rsdd
+TITLE: From Open-Loop Specs to Recursive Spec-Driven Development: Counteracting Context Rot and Completion Bias with Isolated Verification Harnesses
+AUTHOR_OR_ORG: Dean, Elijah N.
+YEAR: 2026
+IDENTIFIER: 10.5281/zenodo.25367516
+LENGTH: 19 pages
+HYDRATION_STATUS: VERIFIED
+
+ONE_LINE_BLURB:
+- White paper formalizing Recursive Spec-Driven Development (AADRs + cold zero-write audits) with N=19 multi-repo build telemetry and TCO analysis.
+
+SECTION_AND_PAGE_MAP:
+- [PAGE 1-3]: Executive TL;DR, Section 1 (Physical Origins of Spec-Driven Design: epistemic isolation of QA inspection, recursive as-built ratification, open-loop SDD vs RSDD Figure 1).
+- [PAGE 3-5]: Section 2 (Transformer Failure Physics: hallucination lower bounds, anti-abstention completion bias, softmax attention dilution/context rot, shared KV self-review failure).
+- [PAGE 6-7]: Section 3 (Three Structural Ceilings of Open-Loop Linear SDD, Table 1: emergent reality S0 != S1, tombstone amnesia, and passing-test bloat).
+- [PAGE 7-8]: Section 4 (AADRs as Recursive State Spine: 1k-2k token floor maps, noun-only blast-radius touchpoints, append-open tombstones to frozen ratification, public ADR vs private IDR firewall).
+- [PAGE 8-11]: Section 5 (Epistemically Isolated Harness Layer: <= 16k-token cold code efficiency auditor, disk-pinned technical rebuttals, 5-stage upstream discovery funnel with <15s stdlib probes and human halt).
+- [PAGE 12-14]: Section 6 (Unit Economics & Periodic Cleanup Sprint Fallacy: Table 2 TCO comparison, clone calcification, broad-context dilution and satisfaction of search).
+- [PAGE 14-17]: Section 7 (Empirical Telemetry: Table 3 N=19 multi-repo cohort, N=8 deep-taxonomy sub-cohort of 22 findings, and 3 production before/after receipts).
+- [PAGE 17-19]: Section 8 (Four-step incremental rollout and 3 open engineering seams) and References (24 citations).
+
+KEY_METRICS_AND_COHORT:
+- Production cohort (Table 3): N = 19 consecutive multi-file builds and 35 cold audit passes (mean 1.84 passes/build) across 3 repos (Repo A brownfield PowerShell CLI: 10/17; Repo B greenfield Python schematic engine: 6/11; Repo C mature Python AST compiler: 3/7), using Gemini Carbon (architect) and Gemini Neon (builder and cold auditor).
+- Convergence rates: 31.6% (6/19) Iteration-1 clean pass (16.7% [1/6] on greenfield Repo B), 84.2% (16/19) cumulative pass by Iteration 2, and 100.0% (19/19) bounded convergence within <= 3 passes (0 halts); Repo A rose from 2/7 (28.6%) early to 3/3 clean Iteration-1 passes after AADR/invariant ratification.
+- Deep-taxonomy sub-cohort (N = 8 Repo A builds, 15 passes): 0% defect-quota inflation (54 clean blocks graded 41 A / 13 B on 3 clean builds with 0 blocking findings); 22 blocking findings intercepted on 5 green builds (7 duplicate OS stat/open loops, 6 cross-file DRY clones totaling 228 LOC, 3 quadratic loops, 3 redundant subprocess/tree-walk hazards, 1 Grade D O(N^2) I/O + 2x RAM storm, 1 Grade F parameter-binding crash across 58 call sites, 1 verified scope rebuttal).
+- Unit economics model (Table 2, $85/hr loaded engineering rate, $3/$0.30/$15 per 1M API pricing): Isolated Cold Auditor total cost $2.71/build ($0.58 mean API + $2.13 residual review) vs $44.04/build for Linear SDD ($0.42 API + $43.62 expected rework at 68.4% defect rate) and $26.47/build for Warm Self-Audit ($0.97 API + $25.50 rework) -- 16.3x lower TCO and 259x return on $0.16 marginal API spend.
+
+VERBATIM_ANCHORS:
+- [PAGE 2]: "1. Epistemic Isolation of Inspection: The operator who cut the metal never signs off on the final tolerance report."
+- [PAGE 8]: "agents with write authority never hold grading authority, and evaluators hold zero source-mutation rights."
+- [PAGE 14]: "Every build entered cold verification only after the builder declared implementation complete and passed deterministic syntax, AST, and functional test suites."
+- [PAGE 16]: "Remediation collapsed both operations onto a single open file stream via stream.Seek(0, SeekOrigin.Begin) and hoisted a single reusable SHA256 instance outside the loop"
+
+SCOPE_LIMITS_AND_THREATS_TO_VALIDITY:
+- Small, single-organization observational cohort (N = 19 builds across 3 internal repositories by one author/organization; N = 8 in the deep-taxonomy sub-cohort) with no randomized control arm or external multi-team replication.
+- TCO comparison (Table 2) combines observed 19-build pass counts with modeled assumptions ($85/hr loaded rate, 45 min un-audited rework, 40.0% warm self-audit escape rate, 1.5 min cold residual review) rather than directly timed RCT rework hours.
+- Evaluated exclusively on one model pairing (Gemini Carbon architect + Gemini Neon builder/auditor); agents must not extrapolate exact pass-1 rates or API dollar costs to other model families or pricing tiers.
+- Three open engineering seams (Section 8.2) remain unvalidated at publication: inter-pass architect re-anchoring, controlled 10-task A/B tombstone-recall benchmarks, and pre-registered multi-repo upstream discovery funnel telemetry.

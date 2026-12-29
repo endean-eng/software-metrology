@@ -1,0 +1,39 @@
+TARGET: Agent_Hardened_ADR_v1_0_1_Standard.md
+VISIBILITY: PUBLIC
+BIBKEY: dean2026aadr
+TITLE: Agent-Hardened Architecture Decision Records (AADR
+AUTHOR_OR_ORG: Dean, Elijah N.
+YEAR: 2026
+IDENTIFIER: 10.5281/zenodo.25050917
+LENGTH: 301 lines
+HYDRATION_STATUS: VERIFIED
+
+ONE_LINE_BLURB:
+- Standalone Markdown ADR grammar (AADR v1.0.1) eliminating agent routing blind spots, summary bluffing, YAML deps, and tombstone regressions.
+
+SECTION_AND_PAGE_MAP:
+- [L1-L21]: Document metadata (v1.0.1, CC-BY-4.0, DOI), Abstract, and standalone/TOKENME interoperability note.
+- [L24-L67]: Section 1 - Four epistemic failure modes of human-era ADRs (Routing Trilemma, Tombstone decay, YAML stdlib gap, IP contamination) and comparison table vs. Nygard, MADR, Y-Statements.
+- [L70-L94]: Section 2 - Normative 3-tuple EBNF filename grammar (`<Prefix>-<NNN>_<YYYY-MM-DD>_<Slug>.md`), delimiter hierarchy, and `docs/adr/` vs. gitignored internal IDR directory placement.
+- [L97-L160]: Section 3 - Six-bullet bold Markdown preamble (zero YAML frontmatter), 5-state lifecycle (`Status`), directed lineage verbs, noun-only `Touchpoints` contract, and touchpoint-stripped SHA-256 hashing.
+- [L163-L187]: Section 4 - Fixed 4-section H2 body (`Context`, `Decision`, `Rejected Alternatives / DO NOT RE-IMPLEMENT`, `Consequences`) and GitHub `cmark-gfm` + Obsidian PDF portability rules.
+- [L190-L204]: Section 5 - Public/Private incentive bifurcation (`ADR` vs. gitignored `IDR`) and Unidirectional Citation Firewall.
+- [L207-L301]: Section 6 - Mermaid agent execution loop and blank reference templates for `ADR-NNN` (6.1) and companion `IDR-NNN` (6.2).
+
+KEY_METRICS_AND_COHORT:
+- Normative reference standard (not an empirical study; no human/model cohort `N`).
+- Blind Turn-1 ingestion cost model: `T_blind(N) = sum_{i=1..N} T_adr(i) approx N * T_bar_adr`; flags context dilution beyond 15-25 substantive ADRs.
+- Deterministic stdlib preamble parser regex: `^\*\s+\*\*([A-Za-z /]+):\*\*\s*(.+)$` (single-pass `re` match in `< 0.1 ms`, zero external `yaml` dependency).
+- Touchpoint-stripped content hash: `H_adr = SHA256(B_strip)` over CRLF->LF normalized full text with only the `* **Touchpoints:**` line removed.
+- Mandatory 6-bullet preamble schema, 5 lifecycle states (`Proposed`, `Accepted`, `Implemented`, `Superseded`, `Deprecated`), 3 lineage verbs (`Preserves`, `Extends`/`Refines`, `Supersedes`), and 4 fixed H2 body sections.
+
+VERBATIM_ANCHORS:
+- [L72]: "obey a strict two-level delimiter hierarchy in its filename so tools and scripts can extract record class, sequence number, ISO creation date, and subject slug"
+- [L151]: "Repository `AGENTS.md` instructions MUST require agents to execute a full read of every active (`Proposed`, `Accepted`, or `Implemented`) ADR whose `Touchpoints` or `Lineage` intersect the planned mutation target before editing code."
+- [L176]: "Coding and refactoring agents MUST treat Section 3 entries as hard negative boundaries unless a newer human-authored ADR explicitly supersedes the record."
+- [L203]: "whereas a public `ADR-<NNN>` MUST NEVER reference, quote, or depend upon the existence of an `IDR-<NNN>`. Every `ADR` must stand completely on objective systems-engineering merits."
+
+SCOPE_LIMITS_AND_THREATS_TO_VALIDITY:
+- Specification and design rationale only; contains no controlled empirical benchmark proving reduced agent regression rates across models.
+- Explicitly delegates all numeric indexer budgets, byte ceilings, and sharding thresholds to the host `TOKENME` specification rather than defining them here.
+- Enforcement of forced full-reads and tombstone prohibitions relies on host `AGENTS.md` compliance and external verifiers (`tokenme-sync.py --check`), not parser-level execution locks.
